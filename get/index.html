@@ -8,12 +8,25 @@
 (function () {
   var ua = navigator.userAgent || "";
   var url = null;
+  var cMatch = /[?&]c=([^&]*)/.exec(window.location.search);
+  var c = cMatch ? cMatch[1] : "in";
+  if (c !== "us" && c !== "in" && c !== "eu") c = "in";
+  var name = c === "us" ? "usa" : c === "eu" ? "europe" : "india";
+  var androidUrl = "https://play.google.com/store/apps/details?id=com.xanjay.gamespot&referrer=utm_source%3Dfacebook_ads_" + c + "%26utm_medium%3Dpaid%26utm_campaign%3Djan2027_jingle_" + name;
+  var iosUrl = "https://apps.apple.com/app/apple-store/id6828716925?pt=129683889&ct=facebook_ads_" + c + "&mt=8";
   if (/android/i.test(ua)) {
-    url = "https://play.google.com/store/apps/details?id=com.xanjay.gamespot&referrer=utm_source%3Dfacebook_ads_in%26utm_medium%3Dpaid%26utm_campaign%3Djan2027_jingle_india";
+    url = androidUrl;
   } else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
-    url = "https://apps.apple.com/app/apple-store/id6828716925?pt=129683889&ct=facebook_ads_in&mt=8";
+    url = iosUrl;
   }
   if (url) window.location.replace(url);
+  else if (c !== "in") {
+    document.addEventListener("DOMContentLoaded", function () {
+      var buttons = document.querySelectorAll(".buttons a");
+      buttons[0].href = androidUrl;
+      buttons[1].href = iosUrl;
+    });
+  }
 })();
 </script>
 <meta name="description" content="Download PlayJar for free on Google Play or the App Store.">
