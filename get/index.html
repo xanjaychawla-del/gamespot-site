@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayJar</title>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var url = null;
+  if (/android/i.test(ua)) {
+    url = "https://play.google.com/store/apps/details?id=com.xanjay.gamespot&referrer=utm_source%3Dfacebook_ads_in%26utm_medium%3Dpaid%26utm_campaign%3Djan2027_jingle_india";
+  } else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    url = "https://apps.apple.com/app/apple-store/id6828716925?pt=129683889&ct=facebook_ads_in&mt=8";
+  }
+  if (url) window.location.replace(url);
+})();
+</script>
+<meta name="description" content="Download PlayJar for free on Google Play or the App Store.">
+<link rel="icon" type="image/png" href="/get/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#21166b;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+main{width:100%;max-width:420px}
+img{display:block;width:112px;height:112px;border-radius:26px;margin:0 auto 18px}
+h1{font-size:42px;line-height:1.1;margin:0 0 12px}
+p{font-size:18px;line-height:1.5;margin:0 0 28px;color:#eeeaff}
+.buttons{display:flex;flex-direction:column;gap:12px}
+.button{display:block;padding:16px 20px;border-radius:14px;background:#fff;color:#21166b;font-size:18px;font-weight:700;text-decoration:none}
+.button:hover{background:#fff0b8}
+.button:focus-visible,footer a:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+.button span{display:block;font-size:13px;font-weight:500;margin-bottom:2px}
+footer{margin-top:28px;font-size:14px}
+footer a{color:#eeeaff}
+</style>
+</head>
+<body>
+<main>
+<img src="/get/icon.png" width="112" height="112" alt="">
+<h1>PlayJar</h1>
+<p>Download PlayJar and play for free.</p>
+<div class="buttons">
+<a class="button" href="https://play.google.com/store/apps/details?id=com.xanjay.gamespot&amp;referrer=utm_source%3Dfacebook_ads_in%26utm_medium%3Dpaid%26utm_campaign%3Djan2027_jingle_india"><span>Android</span>Google Play</a>
+<a class="button" href="https://apps.apple.com/app/apple-store/id6828716925?pt=129683889&amp;ct=facebook_ads_in&amp;mt=8"><span>iPhone and iPad</span>App Store</a>
+</div>
+<noscript><p style="margin:20px 0 0">Choose Google Play or the App Store to download PlayJar.</p></noscript>
+<footer><a href="/privacy-policy/">Privacy Policy</a></footer>
+</main>
+</body>
+</html>
