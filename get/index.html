@@ -10,17 +10,23 @@
   var url = null;
   var cMatch = /[?&]c=([^&]*)/.exec(window.location.search);
   var c = cMatch ? cMatch[1] : "in";
+  var yt = c === "ytus" || c === "ytin" || c === "yteu";
+  if (yt) c = c.slice(2);
   if (c !== "us" && c !== "in" && c !== "eu") c = "in";
   var name = c === "us" ? "usa" : c === "eu" ? "europe" : "india";
   var androidUrl = "https://play.google.com/store/apps/details?id=com.xanjay.gamespot&referrer=utm_source%3Dfacebook_ads_" + c + "%26utm_medium%3Dpaid%26utm_campaign%3Djan2027_jingle_" + name;
   var iosUrl = "https://apps.apple.com/app/apple-store/id6828716925?pt=129683889&ct=facebook_ads_" + c + "&mt=8";
+  if (yt) {
+    androidUrl = "https://play.google.com/store/apps/details?id=com.xanjay.gamespot&referrer=utm_source%3Dyoutube_ads_" + c + "%26utm_medium%3Dpaid%26utm_campaign%3Djan2027_jingle_yt_" + name;
+    iosUrl = "https://apps.apple.com/app/apple-store/id6828716925?pt=129683889&ct=youtube_ads_" + c + "&mt=8";
+  }
   if (/android/i.test(ua)) {
     url = androidUrl;
   } else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
     url = iosUrl;
   }
   if (url) window.location.replace(url);
-  else if (c !== "in") {
+  else if (c !== "in" || yt) {
     document.addEventListener("DOMContentLoaded", function () {
       var buttons = document.querySelectorAll(".buttons a");
       buttons[0].href = androidUrl;
